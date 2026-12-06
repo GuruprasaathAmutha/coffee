@@ -23,7 +23,7 @@ function sameOrigin(req) {
 
     const origin = req.get('origin');
     if (!origin) {
-        return true;
+        return false;
     }
 
     try {
