@@ -5,6 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
+var requireAppAuth = require('./middleware/basic-auth');
 
 var app = express();
 var hbs=require('hbs');
@@ -15,6 +16,7 @@ app.set('view engine', 'hbs');
 hbs.registerPartials(__dirname + '/views/partials');
 
 app.use(logger('dev'));
+app.use(requireAppAuth);
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
